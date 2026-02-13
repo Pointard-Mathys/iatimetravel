@@ -1,0 +1,115 @@
+/* Import des polices depuis Google Fonts */
+/* Cinzel : Pour le côté "Historique/Épique" (Titres) */
+/* Space Grotesk : Pour le côté "Interface Tech/Futuriste" (Corps de texte) */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-dark: #050505;
+    --brand-gold: #f59e0b;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    @apply bg-[#050505]; /* Fond noir profond */
+  }
+
+  body {
+    /* Typographie technique par défaut */
+    font-family: 'Space Grotesk', sans-serif;
+    @apply bg-[#050505] text-slate-300 antialiased overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 50% 0%, #1a1a1a 0%, transparent 70%),
+      radial-gradient(circle at 80% 50%, rgba(245, 158, 11, 0.03) 0%, transparent 50%);
+  }
+
+  /* Titres avec police Serif cinématique */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', serif;
+    @apply tracking-tight font-bold text-slate-100;
+  }
+
+  /* Personnalisation de la sélection de texte (Highlight) */
+  ::selection {
+    @apply bg-amber-500/20 text-amber-200;
+  }
+}
+
+/* --- SCROLLBAR PERSONNALISÉE (Webkit) --- */
+/* Indispensable pour l'immersion Dark Mode */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-[#050505];
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full border-[1px] border-[#050505];
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-amber-600;
+}
+
+/* --- UTILITAIRES D'AMBIANCE --- */
+@layer utilities {
+  /* Effet de texte doré brillant */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+  }
+
+  /* Classe pour les panneaux en verre */
+  .glass-panel {
+    @apply bg-slate-900/60 backdrop-blur-md border border-white/10;
+  }
+  
+  /* Masquer la scrollbar mais garder le scroll (pour le chat) */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Animation de dégradé pour les boutons */
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-xy 6s ease infinite;
+  }
+}
+
+/* Animation personnalisée pour les fonds mouvants */
+@keyframes gradient-xy {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Dans index.css */
+body {
+  cursor: none; /* Cache le curseur système par défaut */
+}
+
+/* On rétablit le curseur normal sur mobile car le hover n'existe pas */
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+}
+
+/* Optionnel : changer le curseur au survol des liens pour l'UX */
+a, button, input, select {
+  cursor: none; /* Force l'utilisation du curseur personnalisé même sur les liens */
+}

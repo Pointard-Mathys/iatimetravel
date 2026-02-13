@@ -1,0 +1,61 @@
+version: '3.8'
+
+# --- INFRASTRUCTURE DU CONTINUUM ESPACE-TEMPS ---
+# Niveau d'Accréditation : 5 (Architecte Système)
+
+services:
+  # MODULE PRINCIPAL : INTERFACE UTILISATEUR
+  temporal-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # Injection des clés de cryptage neural lors du build
+      args:
+        - VITE_MISTRAL_API_KEY=${VITE_MISTRAL_API_KEY}
+    
+    # Identification unique du module sur le réseau
+    container_name: chronos_main_module
+    image: chronos-agency:production-v1
+    
+    # Exposition des ports (Wormhole Endpoints)
+    ports:
+      - "8080:80"
+    
+    # Protocole de résurrection automatique en cas de crash temporel
+    restart: unless-stopped
+    
+    # Surveillance de l'intégrité du système (Healthcheck)
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    # Allocation des ressources (Limiteurs de Flux)
+    # Empêche le conteneur de consommer toute l'énergie du serveur
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+    # Journaux de télémétrie (Logs)
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # Isolation réseau
+    networks:
+      - quantum-bridge
+
+# ---RÉSEAUX SÉCURISÉS ---
+networks:
+  quantum-bridge:
+    driver: bridge
+    name: chronos_secure_net
